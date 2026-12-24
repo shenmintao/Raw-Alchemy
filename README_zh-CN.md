@@ -42,7 +42,7 @@
 -   **Log 转换**: 支持多种相机特定的 Log 格式（F-Log2, S-Log3, LogC4 等）。
 -   **LUT 应用**: 支持在转换过程中直接应用 `.cube` 创意 LUT 文件。
 -   **曝光控制**: 提供灵活的曝光逻辑：手动曝光覆盖、或智能自动测光（混合、平均、中央重点、高光保护/ETTR）。
--   **高质量输出**: 将最终图像以 16 位 TIFF 文件保存。
+-   **高质量输出**: 默认将最终图像以 16 位 TIFF 文件保存；也可通过 GUI 的 **Output Format** 下拉菜单或命令行 `--format` 选项输出为 10 位 HEIF 或 8 位 JPEG (质量 95)。
 -   **技术栈**: 使用 `rawpy` 进行 RAW 解码，并利用 `colour-science` 进行高精度色彩转换。
 
 ## 📸 效果示例
@@ -143,7 +143,8 @@ pip install .
     *   点击 **Select Folder...** (选择文件夹) 来处理一个目录下的所有 RAW 文件 (批处理模式)。
 *   **输出路径**:
     *   如果处理单个文件，您可以通过点击 **Save As...** (另存为) 来指定确切的输出文件路径。
-    *   如果处理文件夹，您必须通过点击 **Select Folder...** (选择文件夹) 来选择一个输出目录。所有处理完的文件将以 `.tif` 扩展名保存在那里。
+    *   如果处理文件夹，您必须通过点击 **Select Folder...** (选择文件夹) 来选择一个输出目录。处理完的文件将按照 **Output Format** 下拉菜单所选格式的扩展名保存在那里 (默认 `.tif`)。
+*   **Output Format** (输出格式): 从下拉菜单中选择 `tif` (16 位 TIFF)、`heif` (10 位 HEIF) 或 `jpg` (8 位 JPEG, 质量 95)；当输出路径为文件时，其扩展名会自动跟随所选格式。
 
 #### 2. 配置处理设置
 
@@ -259,6 +260,7 @@ raw-alchemy [OPTIONS] <INPUT_RAW_PATH> <OUTPUT_TIFF_PATH>
 -   `--lens-correct / --no-lens-correct`: (可选, 默认: True) 启用或禁用镜头畸变校正。
 -   `--custom-lensfun-db TEXT`: (可选) 自定义 Lensfun 数据库 XML 文件的路径 (例如从 LCP 文件生成的)。
 -   `--metering TEXT`: (可选, 默认: `hybrid`) 自动曝光测光模式: `average` (平均), `center-weighted` (中央重点), `highlight-safe` (高光保护), 或 `hybrid` (混合)。
+-   `--format TEXT`: (可选, 默认: `tif`) 输出文件格式: `tif` (16 位 TIFF, ZLIB 压缩), `heif` (10 位 HEIF), 或 `jpg` (8 位 JPEG, 质量 95)。
 
 ## 📋 支持的 Log 空间
 
