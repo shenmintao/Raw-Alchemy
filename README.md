@@ -42,7 +42,7 @@ This tool follows these precise color conversion steps:
 -   **Log Conversion**: Supports various camera-specific Log formats (F-Log2, S-Log3, LogC4, etc.).
 -   **LUT Application**: Supports applying `.cube` creative LUT files directly during conversion.
 -   **Exposure Control**: Provides flexible exposure logic: Manual exposure override, or smart auto-metering (Hybrid, Average, Center-Weighted, Highlight-Safe/ETTR).
--   **High Quality Output**: Saves the final image as a 16-bit TIFF file.
+-   **High Quality Output**: Saves the final image as a 16-bit TIFF file by default, or as 10-bit HEIF / 8-bit JPEG (quality 95) — choose with the GUI's **Output Format** dropdown or the CLI `--format` option.
 -   **Tech Stack**: Uses `rawpy` for RAW decoding and utilizes `colour-science` for high-precision color transformations.
 
 ## 📸 Samples
@@ -145,7 +145,8 @@ The graphical interface provides an intuitive way to process your images.
     *   Click **Select Folder...** to process all RAW files within a directory (batch mode).
 *   **Output Path**:
     *   If processing a single file, you can specify the exact output file path by clicking **Save As...**.
-    *   If processing a folder, you must select an output directory by clicking **Select Folder...**. All processed files will be saved there with a `.tif` extension.
+    *   If processing a folder, you must select an output directory by clicking **Select Folder...**. Processed files are saved there with the extension matching the **Output Format** dropdown (`.tif` by default).
+*   **Output Format**: Choose `tif` (16-bit TIFF), `heif` (10-bit HEIF) or `jpg` (8-bit JPEG, quality 95) from the dropdown; when the output path is a file, its extension updates automatically to match the chosen format.
 
 #### 2. Configure Processing Settings
 
@@ -277,6 +278,7 @@ This example uses a custom lens database file for more accurate lens corrections
 -   `--lens-correct / --no-lens-correct`: (Optional, Default: True) Enable or disable lens distortion correction.
 -   `--custom-lensfun-db TEXT`: (Optional) Path to a custom Lensfun database XML file (e.g., one generated from LCP files).
 -   `--metering TEXT`: (Optional, Default: `hybrid`) Auto exposure metering mode: `average` (geometric mean), `center-weighted`, `highlight-safe` (ETTR), or `hybrid` (default).
+-   `--format TEXT`: (Optional, Default: `tif`) Output file format: `tif` (16-bit TIFF, ZLIB-compressed), `heif` (10-bit HEIF), or `jpg` (8-bit JPEG, quality 95).
 
 ## 📋 Supported Log Spaces
 
